@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Cover Letter Generator</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            ✉ AI Cover Letter Generator
+        </div>
+
+        <a href="/" class="home-btn">
+            Home
+        </a>
+
+    </nav>
+
+    <div class="main-container">
+
+        <div class="form-card">
+
+            <h1>Generate Cover Letter</h1>
+
+            <form method="POST">
+
+                <input type="text" name="name" placeholder="Full Name" required>
+
+                <input type="email" name="email" placeholder="Email" required>
+
+                <input type="text" name="phone" placeholder="Phone Number" required>
+
+                <input type="text" name="company" placeholder="Company Name" required>
+
+                <input type="text" name="role" placeholder="Job Role" required>
+
+                <textarea name="skills" placeholder="Python, SQL, Flask, React..." required></textarea>
+
+                <button type="submit">
+                    Generate Cover Letter
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="resume-card">
+
+            <h2>COVER LETTER</h2>
+
+            {% if letter %}
+                <div class="generated-content">{{ letter }}</div>
+                {% if pdf_file %}
+
+                <br>
+
+                <a href="/download/{{ pdf_file }}">
+
+                    <button>
+                        📥 Download Cover Letter PDF
+                    </button>
+
+                </a>
+
+                {% endif %}
+            {% else %}
+                <div class="generated-content" style="opacity:0.8;">Fill the form and generate your cover letter.</div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+

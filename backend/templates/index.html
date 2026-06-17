@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI Resume Builder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="form-box">
+
+            <h1>🚀 AI Resume Builder</h1>
+
+            <form method="POST">
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Your Name"
+                    required
+                >
+
+                <textarea
+                    name="skills"
+                    placeholder="Skills"
+                    required
+                ></textarea>
+
+                <textarea
+                    name="projects"
+                    placeholder="Projects"
+                    required
+                ></textarea>
+
+                <input
+                    type="text"
+                    name="goal"
+                    placeholder="Career Goal"
+                    required
+                >
+
+                <button type="submit">
+                    Generate Resume
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="resume-box">
+
+            <h2>Generated Resume</h2>
+
+            <pre>{{ resume }}</pre>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

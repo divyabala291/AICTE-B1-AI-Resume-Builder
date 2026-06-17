@@ -1,0 +1,24 @@
+skills,role
+"HTML CSS JavaScript React","Frontend Developer"
+"HTML CSS React Redux","Frontend Developer"
+"JavaScript React Tailwind","Frontend Developer"
+
+"Python SQL Excel Power BI","Data Analyst"
+"Python SQL Tableau Excel","Data Analyst"
+"SQL Power BI Data Visualization","Data Analyst"
+
+"Python TensorFlow Machine Learning","Machine Learning Engineer"
+"Python Deep Learning TensorFlow","Machine Learning Engineer"
+"Scikit Learn NLP Python","Machine Learning Engineer"
+
+"Java Spring Boot MySQL","Backend Developer"
+"Java Hibernate REST API","Backend Developer"
+"NodeJS Express MongoDB","Backend Developer"
+
+"AWS Docker Kubernetes CI/CD","DevOps Engineer"
+"Docker Jenkins Linux AWS","DevOps Engineer"
+"Kubernetes Terraform AWS","DevOps Engineer"
+
+"Python Cybersecurity Networking","Security Analyst"
+"Ethical Hacking Kali Linux","Security Analyst"
+"SIEM SOC Incident Response","Security Analyst"

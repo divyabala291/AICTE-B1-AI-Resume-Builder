@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>ATS Resume Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        📊 ATS Resume Analyzer
+    </div>
+
+    <a href="/" class="home-btn">
+        Home
+    </a>
+
+</nav>
+
+<div class="main-container">
+
+    <div class="form-card">
+
+        <h1>Upload Resume</h1>
+
+        <form
+            method="POST"
+            enctype="multipart/form-data">
+
+            <input
+                type="file"
+                name="resume"
+                accept=".pdf"
+                required>
+
+            <button type="submit">
+
+                Analyze Resume
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="resume-card">
+
+        {% if score %}
+
+        <h2>
+            ATS Score: {{ score }}/100
+        </h2>
+
+        <br>
+
+        <h3>Suggestions</h3>
+
+        <ul>
+
+            {% for suggestion in suggestions %}
+
+            <li>{{ suggestion }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+        {% else %}
+
+        <h2>
+            Upload a resume to get your ATS score
+        </h2>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
+```

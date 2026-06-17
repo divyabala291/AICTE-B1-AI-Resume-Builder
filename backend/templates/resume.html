@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Builder</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        🚀 AI Resume Builder
+    </div>
+
+    <a href="/" class="home-btn">
+        Home
+    </a>
+
+</nav>
+
+<div class="main-container">
+
+    <!-- LEFT SIDE -->
+
+    <div class="form-card">
+
+        <h1>Build Your Resume</h1>
+
+        <p class="subtitle">
+            Generate ATS-friendly resumes using AI.
+        </p>
+
+        <form method="POST">
+
+            <!-- PERSONAL -->
+
+            <h2>👤 Personal Information</h2>
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Full Name"
+                required>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                required>
+
+            <input
+                type="text"
+                name="phone"
+                placeholder="Phone Number">
+
+            <input
+                type="text"
+                name="linkedin"
+                placeholder="LinkedIn URL">
+
+            <input
+                type="text"
+                name="github"
+                placeholder="GitHub URL">
+
+            <!-- EDUCATION -->
+
+            <h2>🎓 Education</h2>
+
+            <input
+                type="text"
+                name="college"
+                placeholder="College Name">
+
+            <input
+                type="text"
+                name="degree"
+                placeholder="Degree">
+
+            <input
+                type="text"
+                name="cgpa"
+                placeholder="CGPA">
+
+            <!-- SUMMARY -->
+
+            <h2>📝 Professional Summary</h2>
+
+            <textarea
+                name="summary"
+                placeholder="Tell us about yourself">
+            </textarea>
+
+            <!-- SKILLS -->
+
+            <h2>💻 Technical Skills</h2>
+
+            <textarea
+                name="skills"
+                placeholder="Python, SQL, Flask, React, Machine Learning"
+                required>
+            </textarea>
+
+            <!-- TOOLS -->
+
+            <h2>🛠 Tools</h2>
+
+            <textarea
+                name="tools"
+                placeholder="Git, GitHub, VS Code">
+            </textarea>
+
+            <!-- SOFT SKILLS -->
+
+            <h2>🤝 Soft Skills</h2>
+
+            <textarea
+                name="soft_skills"
+                placeholder="Communication, Leadership, Teamwork">
+            </textarea>
+
+            <!-- INTERESTS -->
+
+            <h2>🎯 Areas of Interest</h2>
+
+            <textarea
+                name="interests"
+                placeholder="AI, Web Development, Data Science">
+            </textarea>
+
+            <!-- PROJECTS -->
+
+            <h2>📂 Projects</h2>
+
+            <textarea
+                name="projects"
+                placeholder="Project Name and Description"
+                required>
+            </textarea>
+
+            <!-- CERTIFICATIONS -->
+
+            <h2>📜 Certifications</h2>
+
+            <textarea
+                name="certifications"
+                placeholder="IBM SkillsBuild, NPTEL, Coursera">
+            </textarea>
+
+            <!-- ACHIEVEMENTS -->
+
+            <h2>🏆 Achievements</h2>
+
+            <textarea
+                name="achievements"
+                placeholder="Hackathon Winner, Dean List">
+            </textarea>
+
+            <!-- GOAL -->
+
+            <h2>🚀 Career Goal</h2>
+
+            <input
+                type="text"
+                name="goal"
+                placeholder="Software Engineer, Data Analyst">
+
+            <button type="submit">
+
+                🚀 Generate Resume
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="output-card">
+
+        {% if role %}
+
+        <div class="role-card">
+
+            <h3>🎯 Predicted Role</h3>
+
+            <h2>{{ role }}</h2>
+
+        </div>
+
+        {% endif %}
+
+        {% if resume %}
+
+        <div class="resume-card">
+
+            <div class="resume-header">
+
+                <h2>📄 Generated Resume</h2>
+
+                {% if pdf_file %}
+
+                <a href="/download/{{ pdf_file }}">
+
+                    <button class="download-btn">
+
+                        📥 Download PDF
+
+                    </button>
+
+                </a>
+
+                {% endif %}
+
+            </div>
+
+            <pre>{{ resume }}</pre>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-card">
+
+            <h2>🤖 AI Resume Preview</h2>
+
+            <p>
+                Fill the form and click
+                Generate Resume.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
+```

@@ -1,0 +1,227 @@
+```html
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Portfolio Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🌐 AI Portfolio Generator
+        </div>
+
+        <a href="/" class="home-btn">
+            Home
+        </a>
+
+    </nav>
+
+    <div class="main-container">
+
+        <!-- LEFT SIDE -->
+
+        <div class="form-card">
+
+            <h1>Generate Portfolio Website</h1>
+
+            <p class="subtitle">
+                Upload your resume or enter details manually.
+            </p>
+
+            <!-- Resume Upload -->
+
+            <div class="upload-section">
+
+                <h2>📄 Upload Resume</h2>
+
+                <form method="POST"
+                      enctype="multipart/form-data">
+
+                    <input
+                        type="file"
+                        name="resume_pdf"
+                        accept=".pdf">
+
+                    <button
+                        type="submit"
+                        name="action"
+                        value="extract">
+
+                        📄 Extract Resume Data
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <hr>
+
+            <!-- Portfolio Form -->
+
+            <form method="POST">
+
+                <h2>👤 Personal Details</h2>
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Full Name">
+
+                <textarea
+                    name="about"
+                    placeholder="About Me"></textarea>
+
+                <h2>💻 Skills</h2>
+
+                <textarea
+                    name="skills"
+                    placeholder="Python, Flask, SQL, React"></textarea>
+
+                <h2>📂 Projects</h2>
+
+                <textarea
+                    name="projects"
+                    placeholder="Describe your projects"></textarea>
+
+                <h2>🔗 Links</h2>
+
+                <input
+                    type="text"
+                    name="github"
+                    placeholder="GitHub URL">
+
+                <input
+                    type="text"
+                    name="linkedin"
+                    placeholder="LinkedIn URL">
+
+                <h2>🎨 Theme</h2>
+
+                <select name="theme">
+
+                    <option>Pastel</option>
+                    <option>Dark</option>
+                    <option>Minimal</option>
+                    <option>Professional</option>
+
+                </select>
+
+                <button type="submit">
+
+                    🚀 Generate Portfolio
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="output-card">
+
+            {% if extracted_text %}
+
+            <div class="resume-card">
+
+                <h2>📄 Extracted Resume Data</h2>
+
+                <div class="code-box">
+
+                    <pre>{{ extracted_text }}</pre>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+            {% if portfolio %}
+
+            <div class="resume-card">
+
+                <div class="resume-header">
+
+                    <h2>🌐 Generated Portfolio Code</h2>
+
+                    <button
+                        class="copy-btn"
+                        type="button"
+                        onclick="copyPortfolio()">
+
+                        📋 Copy Code
+
+                    </button>
+
+                </div>
+
+                <div class="code-box">
+
+                    <pre id="portfolioCode">{{ portfolio }}</pre>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-card">
+
+                <div class="empty-icon">
+
+                    🌐
+
+                </div>
+
+                <h2>Portfolio Preview</h2>
+
+                <p>
+
+                    Upload a resume or fill the form.
+
+                    AI will generate a beautiful portfolio website.
+
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function copyPortfolio() {
+
+            const code = document
+                .getElementById("portfolioCode")
+                .innerText;
+
+            navigator.clipboard.writeText(code);
+
+            alert(
+                "Portfolio code copied successfully!"
+            );
+
+        }
+
+    </script>
+
+</body>
+
+</html>
